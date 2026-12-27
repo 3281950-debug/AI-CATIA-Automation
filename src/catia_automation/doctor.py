@@ -86,9 +86,17 @@ def _probe_windows_registry() -> dict[str, Any]:
     }
 
 
+def _has_module(name: str) -> bool:
+    """Safely check if a dotted module exists without raising when parent is absent."""
+    try:
+        return importlib.util.find_spec(name) is not None
+    except ModuleNotFoundError:
+        return False
+
+
 def _probe_active_com() -> dict[str, Any]:
     """Attempt strictly read-only attach to active CATIA.Application COM object."""
-    pywin32_available = importlib.util.find_spec("win32com.client") is not None
+    pywin32_available = _has_module("win32com.client")
     if sys.platform != "win32":
         return {
             "pywin32_available": pywin32_available,

@@ -7,6 +7,7 @@ import pytest
 from catia_automation.doctor import (
     CO_E_CLASSSTRING,
     MK_E_UNAVAILABLE,
+    _has_module,
     format_hresult,
     run_doctor,
 )
@@ -106,3 +107,8 @@ def test_doctor_offline_only_on_linux() -> None:
     assert report.available is False
     assert report.status == "OFFLINE_ONLY"
     assert report.platform_info["os"] == "Linux"
+
+
+def test_has_module_handles_missing_parent_package() -> None:
+    assert _has_module("nonexistent_parent_pkg_xyz.submodule") is False
+    assert _has_module("json") is True

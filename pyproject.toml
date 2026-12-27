@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-catia-automation"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Declarative, offline-validated CATIA V5 COM & VBScript automation platform with analytical geometry checking, stateful mock-COM simulation, CLI, and MCP server."
 readme = "README.md"
 license = {text = "MIT"}
