@@ -1,0 +1,95 @@
+spec_type: part
+schema_version: "1.0"
+name: mounting_plate_4hole
+description: >-
+  Parametric rectangular steel mounting plate (160 x 120 x 14 mm) with 4 corner
+  M10 clearance holes, a central counterbored bore, and R6 outer corner fillets.
+units: mm
+material:
+  name: Steel_AISI_1045
+  density_kg_m3: 7850.0
+parameters:
+  - name: plate_width
+    value: 160.0
+    unit: mm
+    min_value: 120.0
+    max_value: 240.0
+    perturbation_delta: 10.0
+    description: Overall X width of mounting plate
+  - name: plate_height
+    value: 120.0
+    unit: mm
+    min_value: 90.0
+    max_value: 200.0
+    perturbation_delta: 5.0
+    description: Overall Y height of mounting plate
+  - name: plate_thickness
+    value: 14.0
+    unit: mm
+    min_value: 8.0
+    max_value: 30.0
+    perturbation_delta: 2.0
+    description: Pad thickness along +Z
+  - name: corner_fillet_r
+    value: 6.0
+    unit: mm
+    min_value: 2.0
+    max_value: 6.5
+    description: Outer vertical edge fillet radius
+sketches:
+  - kind: rectangle
+    name: sk_plate_base
+    plane: XY
+    offset_mm: 0.0
+    width: 160.0
+    height: 120.0
+    center:
+      x: 0.0
+      y: 0.0
+    param_refs:
+      width: plate_width
+      height: plate_height
+features:
+  - kind: pad
+    name: pad_base_plate
+    sketch: sk_plate_base
+    length: 14.0
+    param_refs:
+      length: plate_thickness
+  - kind: hole
+    name: holes_corner_m10
+    hole_type: simple
+    diameter: 10.5
+    depth: 14.0
+    through_all: true
+    plane: XY
+    centers:
+      - x: -62.0
+        y: -42.0
+      - x: 62.0
+        y: -42.0
+      - x: 62.0
+        y: 42.0
+      - x: -62.0
+        y: 42.0
+  - kind: hole
+    name: hole_center_cbore
+    hole_type: counterbored
+    diameter: 18.0
+    depth: 14.0
+    through_all: true
+    plane: XY
+    counterbore_diameter: 30.0
+    counterbore_depth: 5.0
+    centers:
+      - x: 0.0
+        y: 0.0
+  - kind: edge_fillet
+    name: fillet_outer_corners
+    radius: 6.0
+    edge_selector: outer_vertical_edges
+    target_feature: pad_base_plate
+    param_refs:
+      radius: corner_fillet_r
+expected_volume_mm3: 258000.0
+volume_tolerance_pct: 5.0

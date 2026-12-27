@@ -1,0 +1,26 @@
+spec_type: batch_export
+schema_version: "1.0"
+name: release_package_step_stl
+description: >-
+  Controlled batch derivative export of released CATIA V5 parts and assemblies
+  to STEP (.stp), STL (.stl), and PDF (via PrintToFile with ActivePrinter restore),
+  including SHA-256 integrity manifest and strict filename collision protection.
+source_files:
+  - deliverables/mounting_plate_4hole.CATPart
+  - deliverables/l_bracket_gusset.CATPart
+  - deliverables/flanged_shaft_hub.CATPart
+  - deliverables/bolted_flange_assembly.CATProduct
+formats:
+  - STEP
+  - STL
+  - PDF
+naming:
+  prefix: "REL_"
+  suffix: "_R01"
+  lowercase: false
+  collision_policy: fail
+save_native_before_export: true
+generate_sha256_manifest: true
+pdf_printer_name: "Microsoft Print to PDF"
+png_width: 1920
+png_height: 1080

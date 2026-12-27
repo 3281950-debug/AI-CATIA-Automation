@@ -1,0 +1,38 @@
+# Python build & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated local runs & CAD deliverables
+runs/
+outputs/
+*.CATPart
+*.CATProduct
+*.CATDrawing
+*.stp
+*.step
+*.igs
+*.iges
+*.stl
+*.log

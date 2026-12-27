@@ -1,0 +1,94 @@
+spec_type: part
+schema_version: "1.0"
+name: l_bracket_gusset
+description: >-
+  L-shaped Al-6061-T6 structural mounting bracket with weight-reduction pocket,
+  3 fastener holes, and edge chamfer + fillet relief.
+units: mm
+material:
+  name: Aluminum_6061_T6
+  density_kg_m3: 2700.0
+parameters:
+  - name: bracket_depth
+    value: 50.0
+    unit: mm
+    min_value: 30.0
+    max_value: 100.0
+    perturbation_delta: 5.0
+    description: Extrusion width along +Z
+  - name: leg_x_len
+    value: 120.0
+    unit: mm
+    min_value: 80.0
+    max_value: 180.0
+    perturbation_delta: 10.0
+    description: Horizontal base leg length
+  - name: pocket_depth
+    value: 10.0
+    unit: mm
+    min_value: 4.0
+    max_value: 20.0
+    perturbation_delta: 2.0
+    description: Weight-reduction pocket depth
+sketches:
+  - kind: l_profile
+    name: sk_l_profile
+    plane: XY
+    offset_mm: 0.0
+    leg_x: 120.0
+    leg_y: 90.0
+    thickness_x: 16.0
+    thickness_y: 16.0
+    origin:
+      x: 0.0
+      y: 0.0
+    param_refs:
+      leg_x: leg_x_len
+  - kind: rectangle
+    name: sk_lightening_pocket
+    plane: XY
+    offset_mm: 50.0
+    width: 36.0
+    height: 8.0
+    center:
+      x: 68.0
+      y: 8.0
+features:
+  - kind: pad
+    name: pad_l_bracket
+    sketch: sk_l_profile
+    length: 50.0
+    param_refs:
+      length: bracket_depth
+  - kind: pocket
+    name: pocket_weight_relief
+    sketch: sk_lightening_pocket
+    depth: 10.0
+    through_all: false
+    param_refs:
+      depth: pocket_depth
+  - kind: hole
+    name: holes_mounting_m8
+    hole_type: simple
+    diameter: 8.4
+    depth: 50.0
+    through_all: true
+    plane: XY
+    centers:
+      - x: 35.0
+        y: 8.0
+      - x: 102.0
+        y: 8.0
+      - x: 8.0
+        y: 62.0
+  - kind: chamfer
+    name: chamfer_top_edges
+    length1: 2.0
+    angle_deg: 45.0
+    edge_selector: top_edges
+    target_feature: pad_l_bracket
+  - kind: edge_fillet
+    name: fillet_relief
+    radius: 3.0
+    edge_selector: inner_web_edges
+    target_feature: pad_l_bracket

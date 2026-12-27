@@ -1,0 +1,74 @@
+spec_type: part
+schema_version: "1.0"
+name: flanged_shaft_hub
+description: >-
+  Revolved flanged shaft hub (OD 110 mm flange, OD 60 mm boss, ID 24 mm bore)
+  modeled via explicit 3D Z revolution axis (CATIA V5 R20 Shaft.RevoluteAxis pattern)
+  and a 6-bolt circular flange hole pattern.
+units: mm
+material:
+  name: Steel_4140_Alloy
+  density_kg_m3: 7850.0
+parameters:
+  - name: bolt_hole_dia
+    value: 9.0
+    unit: mm
+    min_value: 6.0
+    max_value: 14.0
+    perturbation_delta: 1.0
+    description: Flange bolt circle hole diameter
+  - name: flange_chamfer
+    value: 2.0
+    unit: mm
+    min_value: 0.5
+    max_value: 4.0
+    description: Outer flange break-edge chamfer
+sketches:
+  - kind: polygon
+    name: sk_hub_meridian
+    plane: ZX
+    offset_mm: 0.0
+    closed: true
+    # ZX plane: u -> Z (axial), v -> X (radial >= 12 mm bore radius, never crosses Z axis)
+    points:
+      - x: 0.0
+        y: 12.0
+      - x: 0.0
+        y: 55.0
+      - x: 14.0
+        y: 55.0
+      - x: 14.0
+        y: 30.0
+      - x: 46.0
+        y: 30.0
+      - x: 46.0
+        y: 12.0
+features:
+  - kind: shaft
+    name: shaft_flanged_hub
+    sketch: sk_hub_meridian
+    axis:
+      origin: [0.0, 0.0, 0.0]
+      direction: [0.0, 0.0, 1.0]
+    first_angle_deg: 360.0
+    second_angle_deg: 0.0
+  - kind: hole
+    name: holes_flange_bcd86
+    hole_type: bolt_circle
+    diameter: 9.0
+    depth: 14.0
+    through_all: false
+    plane: XY
+    bolt_circle_diameter: 86.0
+    bolt_count: 6
+    start_angle_deg: 0.0
+    param_refs:
+      diameter: bolt_hole_dia
+  - kind: chamfer
+    name: chamfer_flange_od
+    length1: 2.0
+    angle_deg: 45.0
+    edge_selector: outer_flange_edges
+    target_feature: shaft_flanged_hub
+    param_refs:
+      length1: flange_chamfer

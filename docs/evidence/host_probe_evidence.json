@@ -1,0 +1,44 @@
+{
+  "software": "catia",
+  "available": false,
+  "status": "BLOCKED",
+  "version": null,
+  "executable": null,
+  "capabilities": [
+    "schema_validation",
+    "analytical_geometry_validation",
+    "vbs_macro_generation",
+    "mock_com_simulation",
+    "batch_export_planning",
+    "mcp_stdio_server"
+  ],
+  "blocking_reason": "CATIA V5 COM ProgID 'CATIA.Application' is not registered on this host (HRESULT 0x800401F3: 无效的类字符串). Live CATIA COM execution is blocked until run on a licensed CATIA V5 workstation.",
+  "platform_info": {
+    "os": "Windows",
+    "os_release": "11",
+    "architecture": "64bit",
+    "python": "3.12.10"
+  },
+  "diagnostics": {
+    "probed_at_utc": "2026-12-27T03:40:44.405721+00:00",
+    "progid": "CATIA.Application",
+    "progid_registered": false,
+    "registry": {
+      "checked": true,
+      "hkcr_clsid": null,
+      "hklm_clsid": null,
+      "dassault_systemes_keys": [],
+      "local_server32": null
+    },
+    "com": {
+      "pywin32_available": true,
+      "attempted": true,
+      "connected": false,
+      "hresult": -2147221005,
+      "hresult_hex": "0x800401F3",
+      "error": "无效的类字符串",
+      "version": null,
+      "caption": null
+    }
+  }
+}

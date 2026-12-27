@@ -1,0 +1,52 @@
+spec_type: assembly
+schema_version: "1.0"
+name: bolted_flange_assembly
+description: >-
+  Two-part bolted flange subassembly mating the grounded mounting_plate_4hole
+  datum to the flanged_shaft_hub via Coincidence (central Z axis) and Contact
+  (Z=14 mm mating plane) with SPAWorkbench.Clashes interference verification.
+units: mm
+components:
+  - instance_name: base_mounting_plate
+    part_number: MP-1001
+    part_file: outputs/mounting_plate_4hole.CATPart
+    transform:
+      translation_mm: [0.0, 0.0, 0.0]
+      rotation_deg: [0.0, 0.0, 0.0]
+    fixed_position_static: false
+    bounding_box:
+      min_mm: [-80.0, -60.0, 0.0]
+      max_mm: [80.0, 60.0, 14.0]
+  - instance_name: upper_flanged_hub
+    part_number: FH-2001
+    part_file: outputs/flanged_shaft_hub.CATPart
+    transform:
+      translation_mm: [0.0, 0.0, 14.0]
+      rotation_deg: [0.0, 0.0, 0.0]
+    fixed_position_static: false
+    bounding_box:
+      min_mm: [-55.0, -55.0, 0.0]
+      max_mm: [55.0, 55.0, 46.0]
+constraints:
+  - name: fix_base_plate_datum
+    constraint_type: Fix
+    component_a: base_mounting_plate
+    geometry_a: Origin
+  - name: coincide_hub_center_axis
+    constraint_type: Coincidence
+    component_a: base_mounting_plate
+    geometry_a: Axis_Center_Z
+    component_b: upper_flanged_hub
+    geometry_b: Axis_Shaft_Z
+  - name: contact_flange_mating_face
+    constraint_type: Contact
+    component_a: base_mounting_plate
+    geometry_a: Face_Top_Z14
+    component_b: upper_flanged_hub
+    geometry_b: Face_Flange_Bottom_Z0
+interference_policy:
+  enabled: true
+  computation_type: 0
+  interference_type: 0
+  allow_contact: true
+  max_penetration_mm: 0.0
